@@ -1,0 +1,387 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Study Mate LPU Preview</title><style>body {
+    font-family: Arial;
+    background-color: #fff4ec;
+    color: black;
+    margin: 0;
+    text-align: center;
+}
+
+.header button {
+    background-color: black;
+}
+
+.header {
+    background-color: #F47B20;
+    color: white;
+    padding: 10px;
+    border-bottom: 5px solid black;
+}
+
+.box {
+    background-color: white;
+    border: 2px solid black;
+    width: 90%;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+h2 {
+    color: #F47B20;
+}
+
+input, select {
+    width: 90%;
+    padding: 5px;
+}
+
+button {
+    background-color: #F47B20;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 3px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: black;
+}
+
+.card {
+    border: 1px solid black;
+    margin: 10px;
+    padding: 5px;
+}
+
+.small {
+    font-size: 12px;
+}
+
+.chatBox {
+    max-width: 400px;
+    margin: 10px auto;
+    border: 2px solid black;
+}
+
+.chatTop {
+    background-color: #F47B20;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.chatTop a {
+    color: white;
+    margin-right: 15px;
+}
+
+#messages {
+    background-color: white;
+    height: 60vh;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.myMsg, .otherMsg {
+    max-width: 75%;
+    margin: 4px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.myMsg {
+    align-self: flex-end;
+    background-color: #ffd9b8;
+}
+
+.otherMsg {
+    align-self: flex-start;
+    background-color: #eeeeee;
+}
+
+.chatBottom {
+    display: flex;
+    padding: 5px;
+}
+
+.chatBottom input {
+    flex: 1;
+}
+#note{position:fixed;bottom:0;width:100%;background:black;color:white}</style></head><body><div id="app"></div><div id="note"></div><script>var data = {};
+var store = {
+    getItem: function (k) { return k in data ? data[k] : null; },
+    setItem: function (k, v) { data[k] = String(v); },
+    removeItem: function (k) { delete data[k]; }
+};
+var pages = {"index": "\n\n    <div class=\"header\">\n        <h1>Study Mate LPU<\/h1>\n        <p>For LPU Students<\/p>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>Login<\/h2>\n\n        <p>Registration Number<\/p>\n        <input type=\"text\" id=\"regno\">\n\n        <p>Password<\/p>\n        <input type=\"password\" id=\"password\">\n\n        <br><br>\n        <button onclick=\"login()\">Login<\/button>\n        <button onclick=\"demoLogin()\">Try Demo<\/button>\n\n        <p>New here? <a href=\"#\" onclick=\"go('register'); return false\">Register<\/a><\/p>\n        <p class=\"small\">Student project, not an official LPU website. Do not use your UMS password.<\/p>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>About<\/h2>\n        <p>Many students want a study partner but do not know how to find one.\n        This website matches you by subject, free time, study place and study style.\n        You get 1 point for each same choice, and best matches come first.<\/p>\n    <\/div>\n\n    ", "register": "\n\n    <div class=\"header\">\n        <h1>Study Mate LPU<\/h1>\n        <p>For LPU Students<\/p>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>Register<\/h2>\n\n        <p>Name<\/p>\n        <input type=\"text\" id=\"name\">\n\n        <p>Registration Number (8 digits)<\/p>\n        <input type=\"text\" id=\"regno\">\n\n        <p>Make a Password<\/p>\n        <input type=\"password\" id=\"password\">\n\n        <p>Confirm Password<\/p>\n        <input type=\"password\" id=\"password2\">\n\n        <p>Course<\/p>\n        <select id=\"course\">\n            <option>B.Tech CSE<\/option>\n            <option>BCA<\/option>\n            <option>MCA<\/option>\n            <option>BBA<\/option>\n            <option>MBA<\/option>\n            <option>B.Pharm<\/option>\n        <\/select>\n\n        <p>Subject you want to study<\/p>\n        <select id=\"subject\">\n            <option>Maths<\/option>\n            <option>C Programming<\/option>\n            <option>Python<\/option>\n            <option>DSA<\/option>\n            <option>DBMS<\/option>\n            <option>English<\/option>\n        <\/select>\n\n        <p>Free Time<\/p>\n        <select id=\"time\">\n            <option>Morning<\/option>\n            <option>Afternoon<\/option>\n            <option>Evening<\/option>\n            <option>Night<\/option>\n        <\/select>\n\n        <p>Study Place<\/p>\n        <select id=\"place\">\n            <option>Library<\/option>\n            <option>Uni Mall<\/option>\n            <option>Hostel Common Room<\/option>\n            <option>Academic Block<\/option>\n            <option>Online<\/option>\n        <\/select>\n\n        <p>How you like to study<\/p>\n        <select id=\"style\">\n            <option>Quiet study<\/option>\n            <option>Discussion<\/option>\n            <option>Solving questions<\/option>\n        <\/select>\n\n        <br><br>\n        <button onclick=\"register()\">Register<\/button>\n\n        <p><a href=\"#\" onclick=\"go('index'); return false\">Back to Login<\/a><\/p>\n        <p class=\"small\">Student project, not an official LPU website. Do not use your UMS password.<\/p>\n    <\/div>\n\n    ", "home": "\n\n    <div class=\"header\">\n        <h1>Study Mate LPU<\/h1>\n        <p id=\"welcome\"><\/p>\n        <button onclick=\"logout()\">Logout<\/button>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>My Chats<\/h2>\n        <div id=\"chats\"><\/div>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>My Choices<\/h2>\n        <p>Course<\/p>\n        <select id=\"course\">\n            <option>B.Tech CSE<\/option>\n            <option>BCA<\/option>\n            <option>MCA<\/option>\n            <option>BBA<\/option>\n            <option>MBA<\/option>\n            <option>B.Pharm<\/option>\n        <\/select>\n        <p>Subject<\/p>\n        <select id=\"subject\">\n            <option>Maths<\/option>\n            <option>C Programming<\/option>\n            <option>Python<\/option>\n            <option>DSA<\/option>\n            <option>DBMS<\/option>\n            <option>English<\/option>\n        <\/select>\n        <p>Free Time<\/p>\n        <select id=\"time\">\n            <option>Morning<\/option>\n            <option>Afternoon<\/option>\n            <option>Evening<\/option>\n            <option>Night<\/option>\n        <\/select>\n        <p>Study Place<\/p>\n        <select id=\"place\">\n            <option>Library<\/option>\n            <option>Uni Mall<\/option>\n            <option>Hostel Common Room<\/option>\n            <option>Academic Block<\/option>\n            <option>Online<\/option>\n        <\/select>\n        <p>How you like to study<\/p>\n        <select id=\"style\">\n            <option>Quiet study<\/option>\n            <option>Discussion<\/option>\n            <option>Solving questions<\/option>\n        <\/select>\n        <br><br>\n        <button onclick=\"saveChoices()\">Save<\/button>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>Your Study Partners<\/h2>\n        <div id=\"list\"><\/div>\n    <\/div>\n\n    <div class=\"box\">\n        <h2>Blocked People<\/h2>\n        <div id=\"blocked\"><\/div>\n    <\/div>\n\n    ", "chat": "\n\n    <div class=\"chatBox\">\n        <div class=\"chatTop\">\n            <a href=\"#\" onclick=\"go('home'); return false\">&larr; Back<\/a>\n            <b id=\"chatName\"><\/b>\n        <\/div>\n        <div id=\"messages\"><\/div>\n        <div class=\"chatBottom\">\n            <input type=\"text\" id=\"msg\" placeholder=\"Type a message\" onkeydown=\"if (event.key == 'Enter') sendMessage()\">\n            <button onclick=\"sendMessage()\">Send<\/button>\n        <\/div>\n    <\/div>\n\n    "};
+function go(name) {
+    document.getElementById("app").innerHTML = pages[name];
+    if (name == "home") showHome();
+    if (name == "chat") showChat();
+    window.scrollTo(0, 0);
+}
+function showMsg(text) {
+    var m = document.getElementById("note");
+    m.textContent = text;
+    setTimeout(function () { m.textContent = ""; }, 3000);
+}
+// all data is saved in store of the browser
+
+var users = JSON.parse(store.getItem("users"));
+
+// some demo students so the list is not empty
+if (users == null) {
+    users = [
+        {name: "Aman (demo)", regno: "11111111", password: "1234", course: "B.Tech CSE", subject: "Python", time: "Evening", place: "Library", style: "Discussion", blocked: []},
+        {name: "Priya (demo)", regno: "22222222", password: "1234", course: "BCA", subject: "Maths", time: "Morning", place: "Uni Mall", style: "Solving questions", blocked: []},
+        {name: "Rahul (demo)", regno: "33333333", password: "1234", course: "MCA", subject: "DSA", time: "Night", place: "Online", style: "Quiet study", blocked: []}
+    ];
+    saveUsers();
+}
+
+function saveUsers() {
+    store.setItem("users", JSON.stringify(users));
+}
+
+function getValue(id) {
+    return document.getElementById(id).value;
+}
+
+function findUser(regno) {
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].regno == regno) {
+            return users[i];
+        }
+    }
+    return null;
+}
+
+function getMe() {
+    return findUser(store.getItem("loggedIn"));
+}
+
+function register() {
+    var name = getValue("name");
+    var regno = getValue("regno");
+    var password = getValue("password");
+
+    if (name == "" || password == "") {
+        showMsg("Please fill all boxes");
+        return;
+    }
+    if (regno.length != 8 || isNaN(regno)) {
+        showMsg("Registration number must be 8 digits");
+        return;
+    }
+    if (password != getValue("password2")) {
+        showMsg("Passwords do not match");
+        return;
+    }
+    if (findUser(regno) != null) {
+        showMsg("Already registered");
+        return;
+    }
+
+    users.push({
+        name: name,
+        regno: regno,
+        password: password,
+        course: getValue("course"),
+        subject: getValue("subject"),
+        time: getValue("time"),
+        place: getValue("place"),
+        style: getValue("style"),
+        blocked: []
+    });
+    saveUsers();
+    showMsg("Registered! Now login");
+    go("index");
+}
+
+function login() {
+    var user = findUser(getValue("regno"));
+
+    if (user == null || user.password != getValue("password")) {
+        showMsg("Wrong registration number or password");
+        return;
+    }
+    store.setItem("loggedIn", user.regno);
+    go("home");
+}
+
+function logout() {
+    store.removeItem("loggedIn");
+    go("index");
+}
+
+function saveChoices() {
+    var me = getMe();
+    me.course = getValue("course");
+    me.subject = getValue("subject");
+    me.time = getValue("time");
+    me.place = getValue("place");
+    me.style = getValue("style");
+    saveUsers();
+    showHome();
+}
+
+// 1 point for each same thing
+function getScore(a, b) {
+    var score = 0;
+    if (a.subject == b.subject) score++;
+    if (a.time == b.time) score++;
+    if (a.place == b.place) score++;
+    if (a.style == b.style) score++;
+    return score;
+}
+
+// names are typed by users so do not let them become HTML
+function safe(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+}
+
+function showHome() {
+    var me = getMe();
+    if (me == null) {
+        go("index");
+        return;
+    }
+
+    document.getElementById("welcome").textContent = "Welcome " + me.name;
+    document.getElementById("course").value = me.course;
+    document.getElementById("subject").value = me.subject;
+    document.getElementById("time").value = me.time;
+    document.getElementById("place").value = me.place;
+    document.getElementById("style").value = me.style;
+
+    var list = "";
+    var blockedList = "";
+
+    // show best matches first (4 points to 1 point)
+    for (var s = 4; s >= 1; s--) {
+        for (var i = 0; i < users.length; i++) {
+            var u = users[i];
+            if (u.regno == me.regno || getScore(me, u) != s) continue;
+            if (me.blocked.includes(u.regno) || u.blocked.includes(me.regno)) continue;
+
+            list += "<div class='card'>";
+            list += "<h3>" + safe(u.name) + "</h3>";
+            list += "<p>" + u.course + "</p>";
+            list += "<p>" + u.subject + " | " + u.time + " | " + u.place + " | " + u.style + "</p>";
+            list += "<p><b>Match: " + s + " out of 4</b></p>";
+            list += "<button onclick=\"openChat('" + u.regno + "')\">Chat</button>";
+            list += "<button onclick=\"blockUser('" + u.regno + "')\">Block</button>";
+            list += "</div>";
+        }
+    }
+
+    for (var j = 0; j < me.blocked.length; j++) {
+        var b = findUser(me.blocked[j]);
+        blockedList += "<p>" + safe(b.name) + " ";
+        blockedList += "<button onclick=\"unblockUser('" + b.regno + "')\">Unblock</button></p>";
+    }
+
+    // people you already have messages with
+    var chatList = "";
+    for (var k = 0; k < users.length; k++) {
+        var c = users[k];
+        if (me.blocked.includes(c.regno) || c.blocked.includes(me.regno)) continue;
+        var key = "chat" + [me.regno, c.regno].sort().join("-");
+        if (store.getItem(key) != null) {
+            chatList += "<p>" + safe(c.name) + " <button onclick=\"openChat('" + c.regno + "')\">Open Chat</button></p>";
+        }
+    }
+    document.getElementById("chats").innerHTML = chatList || "<p>No chats yet. Press Chat on a partner.</p>";
+
+    document.getElementById("list").innerHTML = list || "<p>No partner found. Try changing your choices.</p>";
+    document.getElementById("blocked").innerHTML = blockedList || "<p>Nobody</p>";
+}
+
+function blockUser(regno) {
+    if (true) {
+        getMe().blocked.push(regno);
+        saveUsers();
+        showHome();
+    }
+}
+
+function unblockUser(regno) {
+    var me = getMe();
+    me.blocked.splice(me.blocked.indexOf(regno), 1);
+    saveUsers();
+    showHome();
+}
+
+function openChat(regno) {
+    store.setItem("chatWith", regno);
+    go("chat");
+}
+
+// same key for both people in the chat
+function chatKey() {
+    var two = [store.getItem("loggedIn"), store.getItem("chatWith")];
+    return "chat" + two.sort().join("-");
+}
+
+function showChat() {
+    var me = getMe();
+    var other = findUser(store.getItem("chatWith"));
+    if (me == null || other == null || me.blocked.includes(other.regno) || other.blocked.includes(me.regno)) {
+        go("home");
+        return;
+    }
+
+    document.getElementById("chatName").textContent = other.name;
+
+    var messages = JSON.parse(store.getItem(chatKey())) || [];
+    var box = document.getElementById("messages");
+    box.innerHTML = "";
+    for (var i = 0; i < messages.length; i++) {
+        var p = document.createElement("p");
+        p.textContent = messages[i].text;
+
+        // my messages on right side, other person on left side
+        if (messages[i].from == me.regno) {
+            p.className = "myMsg";
+        } else {
+            p.className = "otherMsg";
+        }
+
+        box.appendChild(p);
+    }
+    box.scrollTop = box.scrollHeight; // go to last message
+}
+
+function sendMessage() {
+    var text = getValue("msg");
+    if (text == "") return;
+
+    var messages = JSON.parse(store.getItem(chatKey())) || [];
+    messages.push({from: store.getItem("loggedIn"), text: text});
+    store.setItem(chatKey(), JSON.stringify(messages));
+
+    document.getElementById("msg").value = "";
+    showChat();
+}
+
+// demo account to try all the features without register
+function demoLogin() {
+    var demo = findUser("99999999");
+    if (demo == null) {
+        demo = {name: "Demo User", regno: "99999999", password: "demo", course: "B.Tech CSE", subject: "Python", time: "Evening", place: "Library", style: "Discussion", blocked: ["33333333"]};
+        users.push(demo);
+        saveUsers();
+
+        // one sample message from Aman
+        var messages = [{from: "11111111", text: "Hi! Want to study Python in the library?"}];
+        store.setItem("chat11111111-99999999", JSON.stringify(messages));
+    }
+    store.setItem("loggedIn", demo.regno);
+    go("home");
+}
+go("index");</script></body></html>
